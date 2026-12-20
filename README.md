@@ -9,6 +9,15 @@ input, capture, builds and Player control. This plugin owns protocol transport,
 operation discovery, resource projection, conversation delivery and reusable
 workflows. Disabling MCP does not remove the engine's automation capabilities.
 
+## Shader authoring
+
+Use `operation_search` with `shader` to discover the operations exposed by the
+connected editor. In the 050 host, `infernux.shader.list` lists shader assets
+and `infernux.shader.library.search` returns typed ShaderLib signatures and
+stage requirements. Inspect `infernux.shader.create` with `operation_schema`
+before creating an asset. The editor imports the source and reports compiler
+diagnostics in the Console.
+
 ## Run and connect
 
 Install `infernux/mcp` through the normal editor plugin manager. Enabling it

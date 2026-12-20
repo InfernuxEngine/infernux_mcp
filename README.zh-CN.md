@@ -6,6 +6,13 @@
 提供；本插件负责 MCP 连接、工具发现、资源映射、查询汇报和常用流程。
 关闭本插件后，引擎的公共自动化能力仍然存在。
 
+## 着色器开发
+
+用 `operation_search` 搜索 `shader`，查看当前编辑器提供的操作。050 的 Host
+通过 `infernux.shader.list` 列出着色器资源，通过 `infernux.shader.library.search`
+查询 ShaderLib 的函数签名和阶段要求。创建资源前，先用 `operation_schema`
+查看 `infernux.shader.create` 的参数。编辑器负责导入源码，并在控制台报告编译诊断。
+
 ## 安装和连接
 
 在编辑器插件管理器安装并启用 `infernux/mcp`。插件启动独立进程，自动选择空闲的
