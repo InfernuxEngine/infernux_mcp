@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import socket
+import sys
 
 
 def main():
@@ -12,7 +13,10 @@ def main():
     parser.add_argument("--project", required=True)
     parser.add_argument("--transport", choices=("stdio", "http"), default="stdio")
     parser.add_argument("--port", type=int, default=0)
+    parser.add_argument("--editor-owned", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
+    if args.editor_owned and args.transport != "http":
+        parser.error("--editor-owned requires the HTTP transport")
     raise SystemExit(asyncio.run(run(args)))
 
 
@@ -39,7 +43,8 @@ async def run(args):
     try:
         server = uvicorn.Server(uvicorn.Config(mcp.http_app(path="/mcp"), log_level="warning",
                                               timeout_graceful_shutdown=2))
-        return await run_guarded(serve, stopping, stop=lambda: setattr(server, "should_exit", True))
+        owner_fd = sys.stdin.fileno() if args.editor_owned else None
+        return await run_guarded(serve, stopping, stop=lambda: setattr(server, "should_exit", True), owner_fd=owner_fd)
     finally:
         try:
             current = json.loads(path.read_text(encoding="utf-8"))
