@@ -1,3 +1,7 @@
+# 0.3.1
+
+- Publish the current MCP lifecycle and source-monitoring changes under a new archive identity. Existing 0.3.0 cache entries retain their original content.
+
 # 0.2.1
 
 - Restore supervisor checkpoint creation and restoration. Stop the attached Editor after confirming its active scene is saved and it is in edit mode.
